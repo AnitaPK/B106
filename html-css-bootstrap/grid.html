@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        .layout{
+            /* width: 700px; */
+            /* height: 700px; */
+            background-color: rgb(199, 251, 255);
+            display: grid;
+            grid-template-areas: 'H H H H'
+                                'NAV NAV NAV NAV'
+                                'LEFTSIDE main main RIGHTSIDE'
+                                'FOO FOO FOO FOO';
+        }
+        .header{
+            grid-area: H;
+            height: 100px;
+            background-color: brown;
+        }
+        .nav{
+            grid-area: NAV;
+            background-color: blueviolet;
+            height: 70px;
+        }
+        .leftSideBar{
+            grid-area: LEFTSIDE;
+            height: 90vh;
+
+            background-color: aqua;
+
+        }
+        .mainContent{
+            grid-area: main;
+            height: 90vh;
+        }
+        .rigthSec{
+            grid-area: RIGHTSIDE;
+            height: 90vh;
+
+            background-color: aqua;
+        }
+        .footer{
+            grid-area: FOO;
+            height: 100px;
+            background-color: black;
+        }
+        .gridExample2{
+            background-color: rgb(255, 229, 181);
+            height: 600px;
+            display: grid;
+            /* justify-items: center; */
+            /* align-items: center; */
+            /* place-items: center;
+             */
+             gap:10px
+
+        }
+        .box{
+            height: 100px;
+            width: 100px;
+            background-color: orange;
+        }
+        .gridExample3{
+            background-color: rgb(253, 168, 137);
+            height: 100vh;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr) ;
+            grid-template-rows: repeat(4, 2fr);
+            /* grid-template:; */
+            justify-items: center;
+            align-items: center;
+            gap: 10px;
+        }
+        .box1{
+            background-color: red;
+            height: 100px;
+            width: 100px;
+        }
+        .fruitContainer{
+            height: 600px;
+            /* width: 600px; */
+            display: grid;
+            gap:5px;
+            grid-template-columns: 1fr 1fr 2fr;
+            grid-template-rows: 1fr 2fr 2fr;
+        }
+        .grapes{
+            background-color: blueviolet;
+        grid-row-start: 1;
+        grid-row-end: 2;
+        grid-column-start: 1;
+        grid-column-end: 2;
+        }
+        .strawberries{
+        background-color: red;
+        grid-row-start: 1;
+        grid-row-end: 2;
+        grid-column-start: 2;
+        grid-column-end: 3;
+        }
+        .watermelon{
+        background-color: rgb(163, 108, 108);
+        grid-row-start: 1;
+        grid-row-end: 3;
+        grid-column-start: 3;
+        grid-column-end: 4;
+        }
+        .orange{
+        background-color: orange;
+        grid-row-start: 2;
+        grid-row-end: 3;
+        grid-column-start: 1;
+        grid-column-end: 3;
+        }
+        .papaya{
+            background-color: darkgoldenrod;
+        grid-row-start:3 ;
+        grid-row-end: 4;
+        grid-column-start: 1;
+        grid-column-end: 3;
+        }
+        .pineapple{
+            background-color: rgb(1, 81, 1);
+        grid-row-start: 3;
+        grid-row-end: 4;
+        grid-column-start:3 ;
+        grid-column-end: 4;
+        }
+        @media screen and (max-width:600px){
+            .gridExample3{
+            grid-template-columns: repeat(2, 1fr) ;
+            grid-template-rows: repeat(6, 1fr);
+            height: 200vh;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="fruitContainer">
+        <div class="grapes"></div>
+        <div class="strawberries"></div>
+        <div class="watermelon"></div>
+        <div class="orange"></div>
+        <div class="papaya"></div>
+        <div class="pineapple"></div>
+    </div>
+     <div class="gridExample3">
+        <div class="box1"></div>
+        <div class="box1"></div>
+        <div class="box1"></div>
+        <div class="box1"></div>
+        <div class="box1"></div>
+        <div class="box1"></div>
+        <div class="box1"></div>
+        <div class="box1"></div>
+        <div class="box1"></div>
+        <div class="box1"></div>
+        <div class="box1"></div>
+        <div class="box1"></div>
+    </div>
+    <div class="gridExample2">
+        <div class="box"></div>
+        <div class="box"></div>
+        <div class="box"></div>
+        <div class="box"></div>
+    </div>
+    <div class="layout">
+        <header class="header"></header>
+        <nav class="nav"></nav>
+        <section class="leftSideBar"></section>
+        <main class="mainContent"></main>
+        <section class="rigthSec"></section>
+        <footer class="footer"></footer>
+    </div>
+</body>
+</html>

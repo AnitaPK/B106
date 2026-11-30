@@ -2,8 +2,23 @@
 <html>
     <head>
         <title>My first website</title>
+        <style>
+            table, th, td {
+                border: 1px solid black;
+                border-collapse: collapse;
+            }
+            tr:nth-child(2){
+                background-color: pink;
+            }
+            th{
+                background-color: red;
+            }
+            td{
+            }
+        </style>
     </head>
     <body>
+    
         <h1>Hello World</h1>
         <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Possimus amet eaque dolores numquam delectus earum provident libero autem odio ut magnam asperiores, animi a blanditiis fugit sequi maiores vero. Alias.</p>
         <a href="https://www.google.com" target="_blank">GOOGLE</a> <br>
@@ -46,7 +61,7 @@
             <dt>CSS</dt>
             <dd>Cascading Style Sheet</dd>
         </dl>
-        <table border="1">
+        <table>
             <tr>
                 <th>Sr No</th> 
                 <!-- <th>First Name</th>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .box{
+            width: 100px;
+            height: 100px;
+            background-color: red;
+        }
+        .traslateBox:hover{
+            transform: translate(200px,300px);
+        }
+        .scaleBox:hover{
+            transform: scale(0.5,0.5);
+        }
+        .rotateBox{
+            transform: rotate(45deg, 45deg);
+        }
+        .skewBox{
+            transform: skew(45deg, 60deg);
+        }
+        .bgChange{
+            background-color: pink;
+            transition: background-color 2s, transform 4s;
+        }
+        .bgChange:hover{
+            background-color: blue;
+            transform: scale(1.5,1.5);
+        }
+        .borderBOX{
+            width: 50px;
+            height: 50px;
+            border-left: 5px solid red;
+            border-top:5px solid gray;
+            border-right: 5px solid gray;
+            border-bottom: 5px solid gray;
+            /* transition: 1s; */
+            animation: borderColorsAnimation 1s 5s infinite reverse;
+        }
+        /* .borderBOX:hover{
+             border-left: 5px solid gray;
+            border-top:5px solid red;
+            border-right: 5px solid gray;
+            border-bottom: 5px solid gray;
+        } */
+        @keyframes borderColorsAnimation{
+            0%{ 
+            border-left: 5px solid red;
+            border-top:5px solid gray;
+            border-right: 5px solid gray;
+            border-bottom: 5px solid gray;}
+            25%{
+            border-left: 5px solid gray;
+            border-top:5px solid red;
+            border-right: 5px solid gray;
+            border-bottom: 5px solid gray;
+            }
+            50%{
+            border-left: 5px solid gray;
+            border-top:5px solid gray;
+            border-right: 5px solid red;
+            border-bottom: 5px solid gray;
+            }
+            75%{
+            border-left: 5px solid gray;
+            border-top:5px solid gray;
+            border-right: 5px solid gray;
+            border-bottom: 5px solid red;
+            }
+            100%{
+                 border-left: 5px solid red;
+            border-top:5px solid gray;
+            border-right: 5px solid gray;
+            border-bottom: 5px solid gray;
+            }
+        }
+        section p{
+            color: blue;
+        }
+        section > p{
+            color: red;
+        }
+        article + h2{
+            color: green;
+        }
+        article ~ h2{
+            background-color: gray;
+        }
+        p::first-letter{
+            font-size: 40px;
+        }
+        P::first-line{
+            color: yellow;
+        }
+    </style>
+</head>
+<body>
+    <section>
+        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sunt excepturi ad repellat et voluptate incidunt quod laboriosam nulla magnam voluptas?</p>
+        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sunt excepturi ad repellat et voluptate incidunt quod laboriosam nulla magnam voluptas?</p>
+        <article>
+            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sunt excepturi ad repellat et voluptate incidunt quod laboriosam nulla magnam voluptas?</p>
+        </article>
+        <h2>Lorem ipsum dolor sit.</h2>
+        <h2>Lorem ipsum dolor sit.</h2>
+        <h2>Lorem ipsum dolor sit.</h2>
+
+    </section>
+    <div class="borderBOX"></div>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <div class="box "></div>
+    <div class="box traslateBox"></div>
+    <div class="box scaleBox"></div>
+    <div class="box rotateBox"></div>
+    <div class="box skewBox"></div>
+
+    <div class="box bgChange"></div>
+
+</body>
+</html>

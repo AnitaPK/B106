@@ -1,92 +1,255 @@
-*{
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
-nav{
+.firstHeader{
+    background-color: #17b117;
+    color: white;
+    padding: 10px;
+    text-align: center;
+}
+.greenBTN{
+    background-color: #17b117;
+    color: rgb(237, 237, 237);
+    border: none;
+    padding: 7px 15px;
+    border-radius: 4px;
+}
+nav {
     background-color: gray;
     height: 60px;
+    width: 100%;
+    position: sticky;
+    top:0
 }
-div.navbar{
+
+div.navbar {
     width: 50%;
     height: 60px;
     margin: 0 auto;
-  display: flex;  
-  justify-content: space-around;
-  align-items: center;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
 }
-.navList{
 
-}
-.navItem{
-    color:white;
+.navList {}
+
+.navItem {
+    color: white;
     text-decoration: none;
     font-size: 11px;
     font-weight: 400;
 }
-.navItem:hover{
-    color:green
+
+.navItem:hover {
+    color: green
 }
-header{
+
+header {
     width: 100%;
     height: 450px;
 }
-header img{
+
+header img {
     width: 100%;
     height: 100%;
 }
-.franchiesSection{
+.productContainer{
+    width: 80%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    margin: 10px auto;
+}
+.card{
+    /* background-color: gray; */
+    width: 18rem;
+    text-align: center;
+    margin-bottom: 5px;
+    position: relative;
+}
+.card img{
+    width: 100%;
+    height: 270px;
+}
+.cardTitle{
+    font-size: 20px;
+    text-align: center;
+    padding: 10px;
+}
+.eyeIcon{
+     color: #17b117;
+    background-color: white;
+     width: 30px;
+     height: 30px;
+     border-radius: 50%;
+     font-size: 20px;
+     position: absolute;
+     top:20px;
+     right: 20px;
+     display: none;
+}
+.eyeIcon i{
+    padding-top: 5px;
+    padding-left: 3px;
+}
+.quickView{
+    position: absolute;
+    top:20px;
+    right: 70px;
+    display: none;
+    z-index: 5;
+    width: 100px;
+    height: 70px;
+}
+.card:hover .eyeIcon{
+    display: block;
+}
+.card .eyeIcon:hover + .quickView{
+    display: block;
+}
+.franchiesSection {
     width: 70%;
     margin: 10px auto;
     height: 300px;
+    overflow: hidden;
 }
-.franchiesSection img{
+
+.franchiesSection img {
     width: 100%;
     height: 100%;
+    transition: transform 2s;
 }
-#Ingredient_story1{
+.franchiesSection:hover img{
+    transform: scale(1.2,1.2);
+}
+#Ingredient_story1 {
     height: 700px;
 }
-.INGREDIENT_STORY h1{
+
+.INGREDIENT_STORY h1 {
     text-align: center;
     margin-bottom: 20px;
+    font-size: 36px;
 }
-.INGREDIENT_STORY_IMG{
+
+.INGREDIENT_STORY_IMG {
     height: 200px;
     background-image: url('./assets/wave1.jpg');
     background-repeat: no-repeat;
-    background-size:cover
+    background-size: cover
 }
-.rowIngStory{
+
+.rowIngStory {
     text-align: center;
 }
-.col{
+
+.col {
     /* background-color:   aquamarine; */
     width: 250px;
     display: inline-block;
     margin-right: 20px;
 }
-.col h2{
+
+.col h2 {
     margin: 16px;
+    font-size: 24px;
 }
-.col p{
+
+.col p {
     line-height: 1.5;
     color: gray;
 }
-.iconIngStory{
- border: 2px solid #17b117;
+
+.iconIngStory {
+    border: 2px solid #17b117;
     border-radius: 50%;
     width: 50px;
     margin: 5px auto;
 }
-.iconIngStory i{
+
+.iconIngStory i {
     font-size: 30px;
     padding: 10px;
     color: #17b117;
 }
-.col:hover .iconIngStory{
+
+.col:hover .iconIngStory {
     width: 30px;
 }
-.col:hover .iconIngStory i{
+
+.col:hover .iconIngStory i {
     font-size: 15px;
+}
+.watsApp{
+    color: #17b117;
+    background-color: white;
+     width: 50px;
+     height: 50px;
+     border-radius: 50%;
+     font-size: 30px;
+    border: 1px solid white;
+    position: fixed;
+    right: 30px;
+    bottom: 30px;
+
+}
+.watsApp i{
+    padding-top: 10px;
+    padding-left: 10px;
+}
+.watsApp:hover{
+    border: 1px solid #17b117;
+}
+
+@media screen and (min-width:450px) and (max-width:900px) {
+    body {
+        /* background-color: red; */
+    }
+
+    div.navbar {
+        width: 100%;
+    }
+
+    .INGREDIENT_STORY h1 {
+        font-size: 28px;
+    }
+
+    .col h2 {
+        font-size: 20px;
+    }
+
+}
+
+@media screen and (max-width:450px) {
+    body {
+        /* background-color: #17b117; */
+    }
+
+    nav {
+        height: 250px;
+    }
+
+    div.navbar {
+        flex-direction: column;
+        height: 250px;
+
+    }
+.productContainer{
+    width: 100%;
+    flex-direction: column;
+    margin: 10px auto;
+}
+.card{
+    margin: 5px auto;
+}
+    .INGREDIENT_STORY h1 {
+        font-size: 20px;
+    }
+
+    .col h2 {
+        font-size: 16px;
+    }
 }
