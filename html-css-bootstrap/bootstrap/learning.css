@@ -1,0 +1,9 @@
+.customBgColor{
+    background-color: rgb(220, 220, 255) !important;
+}
+
+.shadowCArd, .box{
+    box-shadow: 2px 2px 2px 2px black, 4px 4px 2px 2px red;
+    width: 100px;
+    height: 100px;
+}
