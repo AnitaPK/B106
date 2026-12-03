@@ -1,0 +1,56 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+#featuredListing{}
+.FeaturedListingsHeading{
+    font-size: 36px;
+    text-align: center;
+}
+.FeaturedListingsPara{
+    text-align: center;
+    font-size: 22px;
+    color: #7A7A7A;
+
+}
+
+.properties{
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+.card{    
+    position: relative;
+}
+.card img{
+    width: 350px;
+    height: 350px;
+}
+.subTitle{
+    font-size: 24px;
+}
+.address{
+    /* font-size: ; */
+    color: #7A7A7A;
+}
+.sale{
+    width: 70px;
+    background-color: #429283;
+    color: white;
+    font-size: 12px;
+    padding: 5px;
+    text-align: center;
+    border-radius: 5px;
+    position: absolute;
+    top:20px;
+    left: 20px;
+}
+.Configuration{
+    background-color : black;
+    width: 100%;
+    opacity: 0.7;
+    color: white;
+    position: absolute;
+    bottom: 50px;
+}

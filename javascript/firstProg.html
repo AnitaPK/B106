@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <pre>
+        DataTypes in JS
+        name, description, email , address, pincode, price, marks, isAdmin , pass  
+        ''
+        ""
+        ` template lit + multi line string ` 
+        1. string
+        2. number 
+        3. Boolean 
+        4. undefined 
+        5. null 
+        6. object   array,object, function 
+        7. bigInt 123456789023456789023456789n
+        8. symbol    symbol("Rahul") not equal to symbol("Rahul") 
+    </pre>
+    <pre>
+                                   var    let      const 
+        redeclare/ redefine
+        reassign 
+        function scope
+        block scope 
+    </pre>
+    <button onclick="login()">LOGIN</button>
+    <button onclick="allRemoved()">Surprice</button>
+    <h1 id="heading">Hello Students</h1>
+    <button onclick="changeHeading()">Change Heading</button>
+    <h2>Welcome <span id="user"></span></h2>
+    <hr>
+    <label for="">User Name <sup>*</sup></label>
+    <input type="text" id="name">
+    <label for="">Age</label>
+    <input type="number" id="age">
+    <button onclick="getData()">Get Data</button>
+    <p id="msg"></p>
+    <hr>
+    <pre>
+     output 
+    1. console.log("1") // only for deveolpers
+    2. alert()
+    3. document.write("oerride") // only for deveolpers
+    4. by selecting elements
+     input
+    1. input element 
+    2. prompt()
+</pre>
+        <script>
+            function getData(){
+                name1 = document.getElementById('name').value
+                age = document.getElementById('age').value
+                console.log(name1, age)
+                document.getElementById('msg').textContent = `Your name is ${name1} . Your age is ${age}`
+            }
+        </script>
+
+    <script>
+        console.log("11111111111")
+        // alert("Hello From alert")
+        function login(){
+            alert("Login successfull")
+        }
+        function allRemoved(){
+                document.write("!!!!!!!!!Hello from Doc write !!!!!!!!")
+        }
+        function changeHeading(){
+                document.getElementById("heading").textContent = "Welcome to JS"
+        }
+        userName = prompt("Enter Your Name")
+        console.log(userName)
+        document.getElementById("user").textContent = userName
+    </script>
+    <script src="./firstProg.js"></script>
+</body>
+</html>
