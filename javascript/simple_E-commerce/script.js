@@ -3,18 +3,32 @@ products = [
     {id:"2",title:"Headphone",price:345,quantity:15, category:"Electronics"},
     {id:"3",title:"T-Shirt",price:945,quantity:20, category:"Cloths"},
 ]
+cart = [
+    // {prod_id:1, prod_title:'Mobile',prod_price:12345, prod_quantity:1}
+]
+shipping_charges = 100
+discount = 5
 
 const renderProductsElmt = document.querySelector("#renderProducts")
 const titleElmt = document.querySelector("#title")
 const categoryElmt = document.querySelector("#category")
 const priceElmt = document.querySelector("#price")
 const quantityElmt = document.querySelector("#quantity")
+const addUpdateBTN  = document.getElementById("add-and-update")
+const cartRenderElmt = document.querySelector("#cartList")
+const amtDetailsElmt = document.querySelector("#amtDetails")
 
 function saveToLocal(prodList = products){
     localStorage.setItem("B104-6", JSON.stringify(prodList))
 }
 function getFromLocal(){
     return JSON.parse(localStorage.getItem("B104-6"))
+}
+function saveCartToLocal(cartList = cart){
+    localStorage.setItem("cart_B104-6",JSON.stringify(cartList))
+}
+function getCArtFromLocal(){
+    return JSON.parse(localStorage.getItem("cart_B104-6"))
 }
 
 function renderProducts(){
@@ -30,7 +44,7 @@ renderProductsElmt.innerHTML = prods.map((prod, index)=>`
                     <p class="card-text">Price : $ <i>${prod.price}</i></p>
                     <button class="btn btn-success" onclick="EditProduct(${prod.id})">Edit</button>
                     <button class="btn btn-danger" onclick="deleteProd(${prod.id})">Delete</button>
-                    <a href="#" class="btn btn-primary">Go somewhere</a>
+                    <button class="btn btn-primary" onclick="addToCart(${prod.id})">Add To Cart</button>
                 </div>
             </div>
   </div>
@@ -79,7 +93,9 @@ function AddAndUpdate(){
     }
 }
 
-document.getElementById("add-and-update").addEventListener("click",AddAndUpdate)
+if(addUpdateBTN){
+addUpdateBTN.addEventListener("click",AddAndUpdate)
+}
 
 function deleteProd(ID){
     prods = getFromLocal()
@@ -90,6 +106,76 @@ function deleteProd(ID){
     renderProducts()
 }
 
+function addToCart(ID){
+    prodFromLocal = getFromLocal()
+    prodForCart = prodFromLocal.find((p)=>p.id == ID)
+    if(!prodForCart){
+        alert("Product not found")
+    }
+    if(prodForCart.quantity <1){
+        alert("Product Not Available")
+    }
+    cartFrmLocal = getCArtFromLocal()
+    Index = cartFrmLocal.findIndex((p)=>p.prod_id == ID)
+    if(Index == -1){
+         payload = {
+         prod_id:prodForCart.id,
+         prod_title:prodForCart.title,
+         prod_price:prodForCart.price, 
+         prod_quantity:1
+        }
+        cartFrmLocal.push(payload)
+        saveCartToLocal(cartFrmLocal)
+    }else{
+        cartFrmLocal[Index].prod_quantity += 1 
+        saveCartToLocal(cartFrmLocal)
+    }
+    document.querySelector("#cartLength").textContent = cartFrmLocal.length
+
+   console.log(cartFrmLocal)
+}
+
+function renderCart(){
+        cartFrmLocal = getCArtFromLocal()
+        cartRenderElmt.innerHTML = cartFrmLocal.map((p,i)=>`
+                    <tr>
+                        <th scope="col">${i+1}</th>
+                        <th scope="col">${p.prod_title}</th>
+                        <th scope="col">${p.prod_price}</th>
+                        <th scope="col">
+                            <button>-</button>
+                            ${p.prod_quantity}
+                            <button>+</button>
+                        </th>
+                        <th scope="col">${p.prod_quantity*p.prod_price}</th>
+                        <th scope="col">
+                            <button>Remove</button>
+                        </th>
+    </tr>
+        `).join("")
+    
+    amtOfAllProducts = cartFrmLocal.reduce((s,p)=>{
+        return s = s + p.prod_price * p.prod_quantity 
+    },0)
+    discountedPrice = amtOfAllProducts * 5 / 100
+    TotalAmount = amtOfAllProducts - discountedPrice + shipping_charges 
+
+    amtDetailsElmt.innerHTML = `
+    <div>
+
+    <p>Amount Of All Products : &#8377; <i><del>${amtOfAllProducts}</del></i></p>
+    <p>discountedPrice : &#8377; <i>${discountedPrice}</i></p>
+    <p>Total Amount : &#8377; <i>${TotalAmount}</i></p>
+
+
+    <p></p>
+    <p></p>
+
+
+    </div>
+    `
+
+}
 // localStorage 
 // sessionStorage 
 // cookies  
@@ -108,6 +194,14 @@ if(!prods){
 }   
     if(renderProductsElmt){
     renderProducts()
+    }
+    cartFrmLocal = getCArtFromLocal()
+    document.querySelector("#cartLength").textContent = cartFrmLocal.length
+    if(!cartFrmLocal){
+        saveCartToLocal()
+    }
+    if(cartRenderElmt){
+        renderCart()
     }
 })
 
